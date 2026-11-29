@@ -264,7 +264,7 @@ Payload fields are defined as follows:
   stopped, and the packet handled as though this object was not present.
   This does not prevent an implementation from handling further
   ICMP Extension messages, as the length field defined in {{RFC4884}}
-  allows skipping over the partly-handled message.
+  allows skipping over the partly-handled sub-object.
 
   Updates to AFI values and semantics defined in {{Section 4.2 of RFC5837}}
   are considered to be updates to this section as well.
@@ -389,7 +389,7 @@ that ICMP messages and their contents are easily spoofed.
 
 # IANA Considerations {#sec-iana}
 
-This IANA has allocated the ICMP Extension
+The IANA has allocated the ICMP Extension
 Object Class value 5 to the extension described above.
 
 | *Class Value* | *Class Name* | *Reference*
