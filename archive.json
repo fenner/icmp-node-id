@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-10-08T04:42:41.997742+00:00",
+  "timestamp": "2026-12-01T14:29:32.818430+00:00",
   "repo": "fenner/icmp-node-id",
   "labels": [
     {
@@ -57,6 +57,31 @@
       "name": "last-call",
       "description": null,
       "color": "aaaaaa"
+    },
+    {
+      "name": "review",
+      "description": null,
+      "color": "b6d7a8"
+    },
+    {
+      "name": "discuss",
+      "description": null,
+      "color": "b6d7a8"
+    },
+    {
+      "name": "comment",
+      "description": null,
+      "color": "b6d7a8"
+    },
+    {
+      "name": "nit",
+      "description": null,
+      "color": "b6d7a8"
+    },
+    {
+      "name": "iesg-review",
+      "description": "",
+      "color": "b60205"
     }
   ],
   "issues": [
@@ -693,6 +718,1534 @@
       "updatedAt": "2026-10-06T12:27:08Z",
       "closedAt": null,
       "comments": []
+    },
+    {
+      "number": 32,
+      "id": "I_kwDOLJPxrM8AAAABjlgxXQ",
+      "title": "Preventing amplification attacks",
+      "url": "https://github.com/fenner/icmp-node-id/issues/32",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "discuss",
+        "iesg-review"
+      ],
+      "body": "Can you add a statement about prevention of amplification type attacks as mentioned in the SECDIR review.  A stronger statement than \" Application developers should be aware that ICMP messages and their contents are easily spoofed.\" could be useful in understanding an amplification attack vector too.\n\n",
+      "createdAt": "2026-11-29T19:28:48Z",
+      "updatedAt": "2026-11-29T19:40:07Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 33,
+      "id": "I_kwDOLJPxrM8AAAABjlgzuQ",
+      "title": "Section 3.1: Logging unknown C-Type bits",
+      "url": "https://github.com/fenner/icmp-node-id/issues/33",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "In [section 3.1](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-07.html#section-3.1):\n\nI'm curious about what the correct behavior is for a client that receives a bit in the C-Type NIO bits 1-4,7 but doesn't receive anything in 5-6.  The description says that those bits should be ignored upon receipt; but if some future extension defines them, and an implementation following this specification doesn't know about them, wouldn't an operate appreciate a log message, at least, about those bits?\n\n",
+      "createdAt": "2026-11-29T19:28:51Z",
+      "updatedAt": "2026-11-29T19:40:09Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 34,
+      "id": "I_kwDOLJPxrM8AAAABjlg09g",
+      "title": "Section 3.2: Determining name scope",
+      "url": "https://github.com/fenner/icmp-node-id/issues/34",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "In [Section 3.2](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-07.html#section-3.2):\n\nIs it simply presumed that an operator will know if a name object is global? (or appropriate scope?)\n\n",
+      "createdAt": "2026-11-29T19:28:53Z",
+      "updatedAt": "2026-11-29T19:40:11Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 35,
+      "id": "I_kwDOLJPxrM8AAAABjlg3Gg",
+      "title": "Section 3: Mandatory inclusion versus default configuration",
+      "url": "https://github.com/fenner/icmp-node-id/issues/35",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "[Section 3](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-07.html#section-3), para 4:  Given that the default configuration SHOULD be disabled ([Section 5](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-07.html#section-5)) and because of the phrase at the end of the sentence, '..., unless local policy....', it would seem that the 'MUST' should probably be a 'SHOULD'.  [Note:  it is a little bit odd to have a parenthetical be its own sentence, but I'm sure the RFC Editor will sort this.]\n\n",
+      "createdAt": "2026-11-29T19:28:56Z",
+      "updatedAt": "2026-11-29T19:40:13Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 36,
+      "id": "I_kwDOLJPxrM8AAAABjlg4WQ",
+      "title": "Section 3.3: Handling invalid node names",
+      "url": "https://github.com/fenner/icmp-node-id/issues/36",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "[Section 3.3](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-07.html#section-3.3), last para:  What actions should be taken when the node name does not meet the requirements outlined here?\n\n",
+      "createdAt": "2026-11-29T19:28:58Z",
+      "updatedAt": "2026-11-29T19:40:15Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 37,
+      "id": "I_kwDOLJPxrM8AAAABjlg5uA",
+      "title": "Section 5: Default disabled behavior",
+      "url": "https://github.com/fenner/icmp-node-id/issues/37",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "[Section 5](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-07.html#section-5):  It is unusual to see a draft go through all the work to describe an extension to then say that the extension 'SHOULD be disabled by default'.\n\n",
+      "createdAt": "2026-11-29T19:29:00Z",
+      "updatedAt": "2026-11-29T19:40:17Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 38,
+      "id": "I_kwDOLJPxrM8AAAABjlg6_A",
+      "title": "Section 5: Reference UTF-8 security considerations",
+      "url": "https://github.com/fenner/icmp-node-id/issues/38",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "[Section 5](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-07.html#section-5):  Consider adding a reference to RFC 3629 which discusses the consequences of illegal UTF-8 sequences.\n\n",
+      "createdAt": "2026-11-29T19:29:02Z",
+      "updatedAt": "2026-11-29T19:40:19Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 39,
+      "id": "I_kwDOLJPxrM8AAAABjlg8bQ",
+      "title": "Section 5: Translator SHOULD versus MUST",
+      "url": "https://github.com/fenner/icmp-node-id/issues/39",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "[Section 5](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-07.html#section-5), second 'SHOULD':  Why not MUST?  Under what circumstances should the translator not add the two objects listed?\n\n",
+      "createdAt": "2026-11-29T19:29:04Z",
+      "updatedAt": "2026-11-29T19:40:21Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 40,
+      "id": "I_kwDOLJPxrM8AAAABjlhCKA",
+      "title": "Relationship and independence from RFC 5837",
+      "url": "https://github.com/fenner/icmp-node-id/issues/40",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "discuss",
+        "iesg-review"
+      ],
+      "body": "Before getting into the specifics, the relationship and dependencies of this document on RFC 5837 need some clarifications. As such, this document and RFC 5837 defined independent ICMP extension objects and therefore, from a specification POV, it would help if this document stands independently on its own. It is quite likely that these objects are used in different scenarios. The good part is the leveraging of the approach from RFC 5837 and that implementations could (or rather should) leverage/reuse code - however, these are non-normative aspects or implementation considerations. Since the semantics of the objects between these documents differs, they may very well get extended differently. I'll attempt to provide some suggestions on this topic in the discussion points and comments.\n\n",
+      "createdAt": "2026-11-29T19:29:12Z",
+      "updatedAt": "2026-11-29T19:40:23Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 41,
+      "id": "I_kwDOLJPxrM8AAAABjlhDXg",
+      "title": "Address-family rule imported from RFC 5837 (Section 3.2)",
+      "url": "https://github.com/fenner/icmp-node-id/issues/41",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "discuss",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n301\t      Updates to AFI values and semantics defined in [Section 4.2](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-4.2) of\n302\t      [RFC5837] are considered to be updates to this section as well.\n~~~\n[Section 4.2](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-4.2) of RFC 5837 also requires the address to be of the same family as the eliciting datagram, which is the opposite of what this document needs in some scenarios (an IPv6 address in an ICMPv4 error). Binding this document to future changes of another is also hard to track: an RFC that updates RFC 5837 will not be marked as updating this one, and the two can drift apart. Suggest specifying the object's rules here in a self-contained manner:\n\nCURRENT Updates to AFI values and semantics defined in [Section 4.2](https://rfc-editor.org/rfc/rfc5837.html#section-4.2) of [RFC5837](https://rfc-editor.org/rfc/rfc5837.html) are considered to be updates to this section as well.\n\nSUGGEST The AFI is independent of the IP version of the ICMP message and of the invoking packet; for example, an IPv6 address can be carried in an ICMPv4 message.  Additional AFI values can be defined only by a document that updates this one.\n\nand, at the start of [Section 3](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3):\n\nThe Node Identification Object is specified entirely by this document.  Its encoding resembles the Interface Information Object of [RFC5837], but the rules of that apply are specified in this document.\n\nThis is because RFC 5837, [Section 4.2](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-4.2) says: If the eliciting datagram was IPv4, the IP Interface Sub-Object MUST represent an IPv4 address.  Likewise, if the eliciting datagram was IPv6, the IP Interface Sub-Object MUST represent an IPv6 address.\n\nIt is good to inform implementers of the similarities, but they are not the same thing. From a specification POV, would it not be correct to make these objects' specification independent of RFC 5837?\n\n",
+      "createdAt": "2026-11-29T19:29:14Z",
+      "updatedAt": "2026-11-29T20:05:43Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "fenner",
+          "authorAssociation": "OWNER",
+          "body": "Codex analysis: [5cacf0e](https://github.com/fenner/icmp-node-id/commit/5cacf0e7e24ce38e50b0a98b9b3199aa465c3137) introduced this language alongside unknown-AFI handling in response to the TSV directorate review\u2019s concern about determining the length of an unfamiliar IP Address Sub-Object.\n\nThe parsing rule and future-extension policy are separate: stopping on an unknown AFI gives current receivers defined behavior, while inheriting future RFC 5837 updates does not let those receivers determine an unknown address length. A resolution should preserve explicit unknown-AFI handling while deciding how future AFIs are specified.\n\nSee also #79 for alternative extension models and #84 for the overlapping request to permit differing address families explicitly.\n",
+          "createdAt": "2026-11-29T20:05:43Z",
+          "updatedAt": "2026-11-29T20:05:43Z"
+        }
+      ]
+    },
+    {
+      "number": 42,
+      "id": "I_kwDOLJPxrM8AAAABjlhEgg",
+      "title": "Name Sub-Object length error handling (Section 3.3)",
+      "url": "https://github.com/fenner/icmp-node-id/issues/42",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "discuss",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n324\t   The Name Sub-Object MUST have a length that is a multiple of 4 octets\n325\t   and MUST NOT exceed 64 octets.  If the length field exceeds 64\n326\t   octets, the receiver MUST ignore the sub-object.\n~~~\nA receiver also needs to know what to do when the Length is zero, is not a multiple of 4, or runs past the end of the object, and whether \"ignore the sub-object\" means skip it and continue or stop processing the object (which matters once further sub-objects follow it). Perhaps:\n\nCURRENT If the length field exceeds 64 octets, the receiver MUST ignore the sub-object.\n\nSUGGEST If the Length field is zero, is not a multiple of 4, exceeds 64, or exceeds the remaining length of the object, the receiver MUST stop processing the Node Identification Object and handle the message as though the object were not present.\n\n",
+      "createdAt": "2026-11-29T19:29:16Z",
+      "updatedAt": "2026-11-29T19:40:27Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 43,
+      "id": "I_kwDOLJPxrM8AAAABjlhFlw",
+      "title": "The split of work with draft-ietf-v6ops-icmpext-xlat-v6only-source",
+      "url": "https://github.com/fenner/icmp-node-id/issues/43",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "discuss",
+        "iesg-review"
+      ],
+      "body": "The document does not say whether a message can carry more than one Node Identification Object. This is a practical case: a router adds the object to an ICMPv6 error, and a translator then adds another for the same router when translating to ICMPv4 ([Section 11.1.2](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-11.1.2) of [I-D.ietf-v6ops-icmpext-xlat-v6only-source] appends to an existing Extension Structure without checking). The same is also specified by this document in [section 4](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-4)? It makes the relationship of this document with that draft as overlapping and complicated. Perhaps it is possible to move the text related to translators into that other draft and this document only indicates that multiple identifier objects may be present? Also, see further comments for more context.\n\n",
+      "createdAt": "2026-11-29T19:29:17Z",
+      "updatedAt": "2026-11-29T19:50:27Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "fenner",
+          "authorAssociation": "OWNER",
+          "body": "Codex analysis: Part of the multiple-object concern is addressed by [36c5aa8](https://github.com/fenner/icmp-node-id/commit/36c5aa8ba272f25d3de175255af148c2971f9421), published in [-07, Section 4](https://datatracker.ietf.org/doc/html/draft-ietf-intarea-extended-icmp-nodeid-07#section-4):\n\n> An IP/ICMP translator MUST NOT add this extension if one is already present in the packet.\n\nThis prevents the specific case where a translator appends a second Node Identification Object to a packet that already carries one. The commit resolved the earlier INTDIR report, #29.\n\nThis is a partial resolution of this issue: it does not settle the proposed division of responsibilities between this document and the translation draft, or explicitly define general receiver behavior when multiple Node Identification Objects are received. See also #66 for the multiple-object policy and receiver questions, and #57 for the proposal to move translator-specific requirements to the translation draft.\n",
+          "createdAt": "2026-11-29T19:50:27Z",
+          "updatedAt": "2026-11-29T19:50:27Z"
+        }
+      ]
+    },
+    {
+      "number": 44,
+      "id": "I_kwDOLJPxrM8AAAABjlhG2g",
+      "title": "Issues with parsing and ordering for future extensions",
+      "url": "https://github.com/fenner/icmp-node-id/issues/44",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "discuss",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n254\t   Bit values MUST be assigned from left to right in the diagram above,\n255\t   i.e., starting at zero.  The sub-objects associated with each new bit\n256\t   MUST be placed in the packet after the sub-objects defined in this\n257\t   document.  For example, if bit 0 is assigned to the Fooblewomp, a\n258\t   packet with bits 0 and 5 set MUST contain the IP Address Sub-Object,\n259\t   followed by the Fooblewomp sub-object.\n~~~\n~~~ text\n261\t   If a bit is set that a receiver does not support, followed by a bit\n262\t   that the receiver does support, the receiver MUST ignore all of the\n263\t   additional data, since the length of the unsupported data is unknown.\n~~~\n[Section 3.1.1](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3.1.1) places new sub-objects after the Name Sub-Object but does not say in what order relative to each other, or where bit 7 falls relative to bits 0-4; and \"followed by\" could mean bit order or packet order. Suggest stating that new sub-objects appear in the order as indicated in their respective specification. I must say that this mechanism borrowed from RFC 5837 does not work so well for future extensions as there is a reliance on the time of publication of those specifications to determine their ordering? What if an implementation did not support the next bit that got assigned but then supported the bit after that? Things start to get messy. Are we sure that the order is not based on the bit set? In any case, the encoding approach without a length makes parsing of unknown/unsupported bits problematic.\n\n",
+      "createdAt": "2026-11-29T19:29:19Z",
+      "updatedAt": "2026-11-29T20:05:46Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "fenner",
+          "authorAssociation": "OWNER",
+          "body": "Codex analysis: See also #82 and #83, which overlap the packet-order and unknown-sub-object parsing concerns here. #87 proposes allowing exceptions to the bit-allocation order. That proposal needs to be considered alongside the ordering rule chosen here: changing allocation order without defining the corresponding packet order could preserve the decoding ambiguity.\n",
+          "createdAt": "2026-11-29T20:05:46Z",
+          "updatedAt": "2026-11-29T20:05:46Z"
+        }
+      ]
+    },
+    {
+      "number": 45,
+      "id": "I_kwDOLJPxrM8AAAABjlhIVw",
+      "title": "Introduction: Move address scope requirements to Section 3.2",
+      "url": "https://github.com/fenner/icmp-node-id/issues/45",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n128\t   The goal of this specification is to have a mechanism to provide\n129\t   additional useful information about the identification of a node\n130\t   sending an ICMP error, which depends on the actual context and scope\n131\t   of the message being delivered.  To this end, it is RECOMMENDED to\n132\t   use a combination of IP Address and Name sub-objects (including\n133\t   combinations where one of the sub-objects is not used) that is unique\n134\t   and meaningful in the actual context and scope.  It is explicitly\n135\t   permitted to use an IP address that may have only local meaning\n136\t   (e.g., ULA [RFC4193]), since that information can then be provided to\n137\t   the operator of the domain who can then determine the local meaning.\n~~~\n<major-editorial> This paragraph carries a RECOMMENDED and describes the address scope differently from [Section 3.2](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3.2) Perhaps its specification could move there; see my comments on line 306.\n\n",
+      "createdAt": "2026-11-29T19:29:21Z",
+      "updatedAt": "2026-11-29T19:40:32Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 46,
+      "id": "I_kwDOLJPxrM8AAAABjlhJgg",
+      "title": "Section 3: Specify object rules independently of RFC 5837",
+      "url": "https://github.com/fenner/icmp-node-id/issues/46",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n163\t   Similar to [Section 4](https://rfc-editor.org/rfc/rfc5837.html#section-4) of [RFC5837](https://rfc-editor.org/rfc/rfc5837.html), this object can be added to the\n164\t   following messages:\n~~~\n<major> [Section 3](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3) states parts of its rules by reference to RFC5837. Suggest that this document specify them on its own, and if really necessary then noting similarities where they exist.\n\n",
+      "createdAt": "2026-11-29T19:29:23Z",
+      "updatedAt": "2026-11-29T19:40:34Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 47,
+      "id": "I_kwDOLJPxrM8AAAABjlhKnQ",
+      "title": "Section 3: Definitive list of extensible messages",
+      "url": "https://github.com/fenner/icmp-node-id/issues/47",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n176\t   For reasons described in [RFC4884], this extension cannot be added to\n177\t   any of the currently defined ICMPv4 or ICMPv6 messages other than\n178\t   those listed above.\n~~~\n<major> No other \"currently defined\" message can be extended.\n\n",
+      "createdAt": "2026-11-29T19:29:25Z",
+      "updatedAt": "2026-11-29T19:40:36Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 48,
+      "id": "I_kwDOLJPxrM8AAAABjlhLtg",
+      "title": "Section 3: Avoid a list of currently defined messages",
+      "url": "https://github.com/fenner/icmp-node-id/issues/48",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n176\t   For reasons described in [RFC4884], this extension cannot be added to\n177\t   any of the currently defined ICMPv4 or ICMPv6 messages other than\n178\t   those listed above.\n~~~\n<major> \"Currently defined\" can easily get out of date here. Perhaps state the list as this document's own rule?\n\n",
+      "createdAt": "2026-11-29T19:29:26Z",
+      "updatedAt": "2026-11-29T19:40:38Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 49,
+      "id": "I_kwDOLJPxrM8AAAABjlhM-w",
+      "title": "Section 3: Reconcile mandatory inclusion and default-off behavior",
+      "url": "https://github.com/fenner/icmp-node-id/issues/49",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n180\t   The extension defined herein, Node Identification Object, MAY be\n181\t   added to any of the above listed messages and MUST be added whenever\n182\t   the responding IP address may not be sufficient to identify the node,\n183\t   unless local policy or security considerations supersede this\n184\t   requirement.  (It is permissible to unconditionally include this\n185\t   extension in all of the above messages.)  See [Section 5](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-5) for suggested\n186\t   configuration regarding including these messages.\n~~~\n<major> [Section 3](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3) makes inclusion a MUST \"whenever the responding IP address may not be sufficient to identify the node\", while [Section 5](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-5) says inclusion SHOULD be disabled by default; a node cannot follow both, and \"may not be sufficient\" is not a condition a node can test. In the motivating cases the node can the test be something concrete?\n\n",
+      "createdAt": "2026-11-29T19:29:28Z",
+      "updatedAt": "2026-11-29T20:05:45Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "fenner",
+          "authorAssociation": "OWNER",
+          "body": "Codex analysis: See also #31, #35, #80, #92, and #103, which overlap this issue\u2019s questions about the insertion requirement and determining address sufficiency. #102 identifies the related tension between recommended contents and disabled-by-default transmission. A coordinated clarification of insertion conditions and configuration policy could address these reports together.\n",
+          "createdAt": "2026-11-29T20:05:45Z",
+          "updatedAt": "2026-11-29T20:05:45Z"
+        }
+      ]
+    },
+    {
+      "number": 50,
+      "id": "I_kwDOLJPxrM8AAAABjlhN_g",
+      "title": "Section 3: Correct the RFC 5837 object name",
+      "url": "https://github.com/fenner/icmp-node-id/issues/50",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n188\t   Similarly to the Interface Identification Object defined in\n189\t   [RFC5837], there are two different pieces of information that can\n190\t   appear in a Node Identification Object:\n~~~\n<major> The RFC 5837 object is the Interface Information Object; the Interface Identification Object is the one defined in RFC 8335.\n\n",
+      "createdAt": "2026-11-29T19:29:30Z",
+      "updatedAt": "2026-11-29T19:40:42Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 51,
+      "id": "I_kwDOLJPxrM8AAAABjlhPHQ",
+      "title": "Section 3: Move code reuse advice to implementation considerations",
+      "url": "https://github.com/fenner/icmp-node-id/issues/51",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n205\t   are chosen so that the IPAddr and name bits overlap with the same\n206\t   bits as defined in [RFC5837], so that an implementation that supports\n207\t   exactly these bits can reuse packet generation and parsing code.\n~~~\n<major> This is implementation advice; perhaps it could move to a separate Implementation Considerations section or appendix if at all you want to keep it? It can also say which RFC 5837 rules and semantics do not apply to this object (see the discussion point about relationship with RFC 5837).\n\n",
+      "createdAt": "2026-11-29T19:29:31Z",
+      "updatedAt": "2026-11-29T19:40:44Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 52,
+      "id": "I_kwDOLJPxrM8AAAABjlhQUg",
+      "title": "Section 3.1: Permit local logging when bits 5 and 6 are clear",
+      "url": "https://github.com/fenner/icmp-node-id/issues/52",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n246\t   It is valid (though pointless until additional bits are assigned by\n247\t   IANA) to receive a Node Identification Object where bits 5 and 6 are\n248\t   both 0; this MUST NOT generate a warning or error.  A packet with\n249\t   such a Node Identification Object MUST be treated as though it\n250\t   contains no Node Identification Object.\n~~~\n<minor> [Section 3.1](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3.1) says that an object with bits 5 and 6 both clear \"MUST NOT generate a warning or error\". Operators may want such events visible in local logs. Suggest stating that such an object is not an error and is processed as though it were absent, which leaves local logging to the implementation.\n\n",
+      "createdAt": "2026-11-29T19:29:33Z",
+      "updatedAt": "2026-11-29T19:40:46Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 53,
+      "id": "I_kwDOLJPxrM8AAAABjlhRbA",
+      "title": "Section 3.2: State a consistent address scope rule",
+      "url": "https://github.com/fenner/icmp-node-id/issues/53",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n306\t   *  Address: This variable-length field represents an address of\n307\t      appropriate scope (global, if none other defined) that can be used\n308\t      to identify the node.  The length of this field is derived from\n309\t      the AFI (i.e., 32 bits if the AFI field is set to 1, and 128 bits\n310\t      if the AFI is set to 2).\n~~~\n<major> The scope of the address is described three ways: \"global or as otherwise configured\" and \"global, if none other defined\" ([Section 3.2](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3.2)), and \"an IP address that may have only local meaning\" ([Section 1](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-1)), whose last paragraph also carries a RECOMMENDED. Suggest moving that paragraph's specification into [Section 3.2](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3.2) and stating one rule there: a global address is preferred, and a non-global one (such as a ULA) may be used when the recipient of the ICMP message is within its scope; perhaps also preferring a stable node address, such as a loopback. The Introduction can then keep to the goal.\n\n",
+      "createdAt": "2026-11-29T19:29:35Z",
+      "updatedAt": "2026-11-29T19:40:48Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 54,
+      "id": "I_kwDOLJPxrM8AAAABjlhSqw",
+      "title": "Section 4: Generalize object insertion and specify RFC 4884 limits",
+      "url": "https://github.com/fenner/icmp-node-id/issues/54",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n365\t   An IP/ICMP translator MAY use this extension when translating an ICMP\n366\t   message listed above to include the pre-translation source address of\n367\t   a packet.  When doing so, it MUST include the IP Address Sub-Object.\n368\t   If an ICMP Extension Structure is already present in the packet being\n369\t   translated, this Extension Object is added to the existing ICMP\n370\t   Extension Structure and the checksum is updated.  If an ICMP\n371\t   Extension Structure is not present in the packet being translated,\n372\t   one is added using the rules of [RFC4884].  Further details of this\n373\t   mode of operation are outside the scope of this document.\n~~~\n<major> [Section 4](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-4) is written for translators, but its rules apply to any node that adds the object, including the originating node of [Section 3](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3) Suggest a generic section on adding the object that states:\n\no  the limits RFC 4884 sets, instead of \"the underlying MTU\": the whole ICMP message, extensions included, within the minimum reassembly buffer size ([Section 7](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-7); 576 octets for ICMPv4, 1280 for ICMPv6), and at least 128 octets of \"original datagram\" ([Section 4](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-4));\n\no  both checksums to update: the ICMP checksum and the Extension Structure checksum ([Section 7](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-7) of RFC 4884).\n\nTranslator behaviour can then be left to [I-D.ietf-v6ops-icmpext-xlat-v6only-source]; its informative algorithm ([Section 11.1](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-11.1)) uses the minimum IPv6 MTU for an ICMPv4 message and would need aligning too. On MPLS networks the MPLS Label Stack object (RFC 4950) shares the budget.\n\n",
+      "createdAt": "2026-11-29T19:29:37Z",
+      "updatedAt": "2026-11-29T19:38:30Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 55,
+      "id": "I_kwDOLJPxrM8AAAABjlhT2Q",
+      "title": "Section 4: Replace the underlying MTU test",
+      "url": "https://github.com/fenner/icmp-node-id/issues/55",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n375\t   If adding this object results in the ICMP message exceeding the\n376\t   underlying MTU, the translator SHOULD calculate the number of bytes\n377\t   that need to be removed from the \"original datagram\" field to allow\n378\t   this object to fit, and reduce the length field in the ICMP header by\n379\t   that value, moving any existing ICMP Extension Structure back in the\n380\t   packet appropriately.  If this operation is not possible (for\n381\t   example, because the \"original datagram\" field is already at a\n382\t   minimum size), then the translator MUST NOT add an additional object.\n383\t   (Note that this number of bytes MUST be rounded up to the nearest\n384\t   multiple of 4 for ICMPv4 and 8 for ICMPv6 due to the definition of\n385\t   the length field in the ICMP header; see [RFC4884])\n~~~\n<major> This is where the limits RFC 4884 sets would replace \"the underlying MTU\", for any node that adds the object and not only translators; see my comments on line 365.\n\n",
+      "createdAt": "2026-11-29T19:29:38Z",
+      "updatedAt": "2026-11-29T19:38:33Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 56,
+      "id": "I_kwDOLJPxrM8AAAABjlhU-g",
+      "title": "Section 5: Address disclosure, safe display, and intended use",
+      "url": "https://github.com/fenner/icmp-node-id/issues/56",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n389\t   A node name may reveal sensitive information, especially when it\n390\t   encodes semantic information.  It may not be desirable to allow this\n391\t   information to be sent to an arbitrary receiver.  The addition of\n392\t   this information to the ICMP responses listed in [Section 3](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3) is\n393\t   configurable, and SHOULD be disabled by default, with the exception\n394\t   of IP/ICMP translators [RFC7915].  Those translators SHOULD add the\n395\t   Node Identification Extension Object with the IP Address Sub-Object,\n396\t   as described in [I-D.ietf-v6ops-icmpext-xlat-v6only-source].  An\n397\t   implementation may determine what objects may be added to a given\n398\t   message based on the destination IP address of the ICMP message that\n399\t   will contain the objects.  Access control lists (ACLs) may be used to\n400\t   filter the destinations to which this information may be\n401\t   communicated.\n~~~\n<minor> Suggest extending [Section 5](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-5) in three ways:\n\no  The IP address can be as revealing as the name: a loopback of a core router the operator keeps out of traceroute (for example, by not propagating TTL into MPLS), a ULA, or the IPv6 address behind a translator, where default-off does not apply.  Suggest covering the address too, with controls per sub-object.\n\no  The node name is displayed by tools such as traceroute and, as ICMP is easily spoofed, can be chosen by an attacker.  Suggest that receivers validate the UTF-8 and neutralise control characters and escape sequences before display.\n\no  As RFC 5837 ([Section 6](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-6)) does for its object, state the intended use: administrative debugging and troubleshooting.  Being unauthenticated, the object is not intended for uses such as automated topology discovery or path validation.\n\n",
+      "createdAt": "2026-11-29T19:29:40Z",
+      "updatedAt": "2026-11-29T19:38:35Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 57,
+      "id": "I_kwDOLJPxrM8AAAABjlhWHA",
+      "title": "Section 5: Remove circular translator requirements",
+      "url": "https://github.com/fenner/icmp-node-id/issues/57",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n392\t   this information to the ICMP responses listed in [Section 3](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3) is\n393\t   configurable, and SHOULD be disabled by default, with the exception\n394\t   of IP/ICMP translators [RFC7915].  Those translators SHOULD add the\n395\t   Node Identification Extension Object with the IP Address Sub-Object,\n396\t   as described in [I-D.ietf-v6ops-icmpext-xlat-v6only-source].  An\n~~~\n<major> [Section 5](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-5) states a requirement on translators (\"SHOULD add ... as described in [I-D.ietf-v6ops-icmpext-xlat-v6only-source]\"), which makes that draft a normative reference. That draft states the same SHOULD itself (its [Section 4.1](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-4.1)) and normatively references this document, so making it normative here would tie the two documents' publication together. [Section 4](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-4) also says a translator MAY add the object, which differs from the SHOULD. Suggest removing the translator requirements from this document, keeping a sentence that points to that draft for translator behaviour, so that the reference can stay informative. This is related to my discussion point and hope it provides more context.\n\n",
+      "createdAt": "2026-11-29T19:29:42Z",
+      "updatedAt": "2026-11-29T20:05:44Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "fenner",
+          "authorAssociation": "OWNER",
+          "body": "Codex analysis: See also #39, which asks whether translator inclusion should be strengthened to MUST, and #86/#95, which question the informative reference supporting that requirement. Moving translator requirements out of this document, as proposed here, would move rather than eliminate the requirement-strength question. These responses should be coordinated with the document-ownership proposal in #43.\n",
+          "createdAt": "2026-11-29T20:05:44Z",
+          "updatedAt": "2026-11-29T20:05:44Z"
+        }
+      ]
+    },
+    {
+      "number": 58,
+      "id": "I_kwDOLJPxrM8AAAABjlhXRA",
+      "title": "Section 5: State the intended unauthenticated use",
+      "url": "https://github.com/fenner/icmp-node-id/issues/58",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n403\t   This document does not specify an authentication mechanism for the\n404\t   extension that it defines.  Application developers should be aware\n405\t   that ICMP messages and their contents are easily spoofed.\n~~~\n<minor> Since the object is unauthenticated, perhaps state its intended use here, as RFC 5837 ([Section 6](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-6)) does; see my comments on line 389.\n\n",
+      "createdAt": "2026-11-29T19:29:43Z",
+      "updatedAt": "2026-11-29T19:38:39Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 59,
+      "id": "I_kwDOLJPxrM8AAAABjlhYag",
+      "title": "Section 6: Clarify IANA registry instructions",
+      "url": "https://github.com/fenner/icmp-node-id/issues/59",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n409\t   This IANA has allocated the ICMP Extension Object Class value 5 to\n410\t   the extension described above.\n~~~\n<minor> Suggest, in [Section 6](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-6):\n\no  asking IANA to update the reference for Class 5, registered today to this document (and s/This IANA/IANA/);\n\no  naming the registries exactly: the parent is \"ICMP Extension Object Classes and Class Sub-types\", and the new one could follow the pattern \"Sub-types - Class 5 - Node Identification Object\", with its registration procedure stated for the registry;\n\no  stating the bit-order instruction to IANA once, here, without the BCP 14 keyword (\"Bit values MUST be assigned from left to right\" at line 254, [Section 3.1.1](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3.1.1), repeats it).\n\n<EoRv06>\n\n",
+      "createdAt": "2026-11-29T19:29:45Z",
+      "updatedAt": "2026-11-29T19:38:41Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 60,
+      "id": "I_kwDOLJPxrM8AAAABjlhaxw",
+      "title": "Abstract: Wording about responding to traceroute",
+      "url": "https://github.com/fenner/icmp-node-id/issues/60",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "nit",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n15\t   participating in the path.  This is especially useful in environments\n16\t   where a given interface may not have a unique IP address to respond\n17\t   to, e.g., a traceroute.\n~~~\n<nit> perhaps \"with which to respond, e.g., to a traceroute\".\n\n",
+      "createdAt": "2026-11-29T19:29:49Z",
+      "updatedAt": "2026-11-29T19:38:43Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 61,
+      "id": "I_kwDOLJPxrM8AAAABjlhb4Q",
+      "title": "Introduction: Simplify the extension motivation",
+      "url": "https://github.com/fenner/icmp-node-id/issues/61",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "nit",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n139\t   This document defines an ICMP extension that fills that void.\n~~~\n<nit> perhaps \"This document defines such an ICMP extension.\"\n\n",
+      "createdAt": "2026-11-29T19:29:50Z",
+      "updatedAt": "2026-11-29T19:38:45Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 62,
+      "id": "I_kwDOLJPxrM8AAAABjlhc-Q",
+      "title": "Section 3: Refer to including the object",
+      "url": "https://github.com/fenner/icmp-node-id/issues/62",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "nit",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n185\t   extension in all of the above messages.)  See [Section 5](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-5) for suggested\n186\t   configuration regarding including these messages.\n~~~\n<nit> s/regarding including these messages/regarding including this object/\n\n",
+      "createdAt": "2026-11-29T19:29:52Z",
+      "updatedAt": "2026-11-29T19:38:47Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 63,
+      "id": "I_kwDOLJPxrM8AAAABjlheJA",
+      "title": "Section 3.1.1: Use assigned rather than reserved",
+      "url": "https://github.com/fenner/icmp-node-id/issues/63",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "nit",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n252\t3.1.1.  Behavior when additional bits are reserved\n~~~\n<nit> s/are reserved/are assigned/\n\n",
+      "createdAt": "2026-11-29T19:29:54Z",
+      "updatedAt": "2026-11-29T19:38:49Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 64,
+      "id": "I_kwDOLJPxrM8AAAABjlhfbQ",
+      "title": "Section 3.2: Refer to extension objects rather than messages",
+      "url": "https://github.com/fenner/icmp-node-id/issues/64",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "nit",
+        "iesg-review"
+      ],
+      "body": "~~~ text\n297\t      This does not prevent an implementation from handling further ICMP\n298\t      Extension messages, as the length field defined in [RFC4884]\n299\t      allows skipping over the partly-handled message.\n~~~\n<nit> s/handling further ICMP Extension messages/handling further ICMP Extension Objects/ s/partly-handled message/partly-handled object/\n\n",
+      "createdAt": "2026-11-29T19:29:56Z",
+      "updatedAt": "2026-11-29T19:38:51Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 65,
+      "id": "I_kwDOLJPxrM8AAAABjlhhPA",
+      "title": "Section 4: Message size limits and original datagram minimum",
+      "url": "https://github.com/fenner/icmp-node-id/issues/65",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "discuss",
+        "iesg-review"
+      ],
+      "body": "[Section 4](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-4), translator procedure when the message would not fit:\n\n~~~ text\n453 >    If adding this object results in the ICMP message exceeding the\n454 >    underlying MTU, the translator SHOULD calculate the number of bytes\n455 >    that need to be removed from the \"original datagram\" field to allow\n456 >    this object to fit, and reduce the length field in the ICMP header by\n457 >    that value, moving any existing ICMP Extension Structure back in the\n458 >    packet appropriately.  If this operation is not possible (for\n459 >    example, because the \"original datagram\" field is already at a\n460 >    minimum size), then the translator MUST NOT add an additional object.\n~~~\nThis procedure doesn't line up with the constraints RFC 4884 puts on the message, and an implementer who follows only this text will build something non-conforming.\n\nFirst, the limit is wrong. RFC 4884 says \"the total length of the ICMP message, including extensions, MUST NOT exceed the minimum reassembly buffer size\" (576 octets for ICMPv4, 1280 for ICMPv6). It does not say \"the underlying MTU\". On a 9000-byte-MTU link, the draft's test would let a translator emit a message far above 576/1280. Conversely, on a link whose MTU is below 576/1280, the MTU test is the tighter one, so the draft should name both limits and say which applies.\n\nSecond, \"minimum size\" is undefined. RFC 4884 requires that when an extension structure is present, the \"original datagram\" field \"MUST contain at least 128 octets\". The draft should say that 128 is the floor, so the translator can't trim the original datagram below it. Eric asked in his AD review that basic MTU and fragmentation considerations be added to [Section 4](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-4); this paragraph is the result, and it needs to be tied to RFC 4884 rather than left as a generic MTU statement.\n\nThird, a translator that can't fit the object \"MUST NOT add\" it. That's fine, but then the one deployment the document is largely written for ([Section 5](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-5) says translators SHOULD add it) silently loses the information whenever the original datagram is large. Say whether that is the intended outcome and whether the translator may instead shorten the original datagram below what the sender included (it may, down to 128).\n\nPlease rewrite the paragraph in terms of the RFC 4884 limits and the 128-octet floor.\n\nMed also asked, in his COMMENT, whether this procedure applies only to translators. It doesn't. Any intermediate node that injects the object into a message that already exists faces the same size problem, so the paragraph should be generalized. I agree with him.\n\n",
+      "createdAt": "2026-11-29T19:29:58Z",
+      "updatedAt": "2026-11-29T20:05:49Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "fenner",
+          "authorAssociation": "OWNER",
+          "body": "Codex analysis: See also #54/#55, which propose replacing reliance on the underlying MTU with RFC 4884\u2019s limits. This issue additionally asks that both protocol limits and applicable MTU constraints be explained. These formulations need a coordinated replacement procedure rather than independent wording substitutions. #85 overlaps the request to specify the 128-octet original-datagram minimum; #99 overlaps the request to generalize beyond translators.\n",
+          "createdAt": "2026-11-29T20:05:49Z",
+          "updatedAt": "2026-11-29T20:05:49Z"
+        }
+      ]
+    },
+    {
+      "number": 66,
+      "id": "I_kwDOLJPxrM8AAAABjlhiOw",
+      "title": "Sections 3.1 and 4: Multiple Node Identification Objects",
+      "url": "https://github.com/fenner/icmp-node-id/issues/66",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "discuss",
+        "iesg-review"
+      ],
+      "body": "[Section 3.1](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3.1) and [Section 4](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-4), multiple Node Identification Objects:\n\n~~~ text\n285 >    If bit 5 (IP Address) is set, an IP Address Sub-Object MUST be sent\n286 >    first.  If bit 6 (Name) is set, a Name Sub-Object MUST be sent next.\n~~~\n...\n\n~~~ text\n434 >    An IP/ICMP translator MAY use this extension when translating an ICMP\n435 >    message listed above to include the pre-translation source address of\n436 >    a packet.  When doing so, it MUST include the IP Address Sub-Object.\n437 >    If an ICMP Extension Structure is already present in the packet being\n438 >    translated, this Extension Object is added to the existing ICMP\n439 >    Extension Structure and the checksum is updated.\n~~~\nThe draft never says whether a message may carry more than one Node Identification Object. Suresh Krishnan raised exactly this in his INTDIR review, and I agree it needs an answer before publication. Say, the router that originated the error adds its own Node Identification Object, and a translator on the path then adds a second one carrying a different address (the pre-translation source). A receiver now sees two objects of Class 5, and nothing tells it which identifies the originator, whether the second is an error, or what traceroute should print.\n\nRFC 5837 handles the equivalent situation explicitly ([Section 4.5](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-4.5)): duplicates with the same role are illegal, and the message MUST be silently discarded. I read this draft looking for the equivalent rule and didn't find one. Several outcomes are defensible: forbid more than one object and have a translator replace or leave an existing one alone; allow it and define ordering plus a role/semantics distinction; or have receivers use only the first. Any of those is fine. Silence is not, because senders and receivers will pick different answers and the translator case guarantees they meet.\n\n",
+      "createdAt": "2026-11-29T19:30:00Z",
+      "updatedAt": "2026-11-29T19:50:36Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "fenner",
+          "authorAssociation": "OWNER",
+          "body": "Codex analysis: The originating-node-plus-translator case has a partial fix in [36c5aa8](https://github.com/fenner/icmp-node-id/commit/36c5aa8ba272f25d3de175255af148c2971f9421), published in [-07, Section 4](https://datatracker.ietf.org/doc/html/draft-ietf-intarea-extended-icmp-nodeid-07#section-4):\n\n> An IP/ICMP translator MUST NOT add this extension if one is already present in the packet.\n\nThat establishes a translator-specific rule to leave an existing object in place rather than append a second one. The commit resolved the earlier INTDIR report, #29.\n\nThe remaining policy questions are whether the specification permits multiple Node Identification Objects in any other circumstances and what a receiver must do if it encounters them. A general sender/receiver rule would make the scope of the translator restriction explicit. See also #43, which raises the same multiple-object concern together with the division of responsibilities between this document and the translation draft.\n",
+          "createdAt": "2026-11-29T19:50:36Z",
+          "updatedAt": "2026-11-29T19:50:36Z"
+        }
+      ]
+    },
+    {
+      "number": 67,
+      "id": "I_kwDOLJPxrM8AAAABjlhkew",
+      "title": "Section 4: Recompute both checksums",
+      "url": "https://github.com/fenner/icmp-node-id/issues/67",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "[Section 4](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-4), checksum:\n\n~~~ text\n439 >    Extension Structure and the checksum is updated.  If an ICMP\n~~~\nSuresh also flagged this. There are two checksums involved: the ICMP header checksum and the RFC 4884 extension header checksum. Adding an object changes the extension checksum, the length field in the ICMP header changes, and the ICMP checksum covers all of it. Both need recomputation. Please say so.\n\n",
+      "createdAt": "2026-11-29T19:30:04Z",
+      "updatedAt": "2026-11-29T19:49:57Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "fenner",
+          "authorAssociation": "OWNER",
+          "body": "Codex analysis: This request appears addressed by [87cda9e](https://github.com/fenner/icmp-node-id/commit/87cda9e1ff2358e4de8758b5d041a30032315ff8), published in [-07, Section 4](https://datatracker.ietf.org/doc/html/draft-ietf-intarea-extended-icmp-nodeid-07#section-4):\n\n> Note that both the ICMP checksum ([RFC0792] or [RFC4443]) and the ICMP Extension checksum [RFC4884] are updated.\n\nThe commit also resolved the earlier INTDIR report, #30. See also #54, which includes the same checksum concern alongside separate requests about size limits and generalizing the insertion procedure; the checksum clarification alone does not resolve all of #54.\n",
+          "createdAt": "2026-11-29T19:49:57Z",
+          "updatedAt": "2026-11-29T19:49:57Z"
+        }
+      ]
+    },
+    {
+      "number": 68,
+      "id": "I_kwDOLJPxrM8AAAABjlhmCw",
+      "title": "Section 3.3: Hostname truncation boundaries and uniqueness",
+      "url": "https://github.com/fenner/icmp-node-id/issues/68",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "[Section 3.3](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3.3), name handling:\n\n~~~ text\n403 >    The second field contains the human-readable node name.  The node\n404 >    name SHOULD be the YANG sys:hostname [RFC7317], if less than 64\n405 >    octets, or the first 63 octets of the sys:hostname, if the\n406 >    sys:hostname is longer.\n~~~\nA hostname of exactly 64 octets falls into neither case. It should be \"63 octets or fewer\" and \"longer than 63\". Also, sys:hostname is a domain-name type, so is the point of truncation interesting for a label vs. a full name? Truncating a name is lossy; say whether that matters for uniqueness ([Section 1](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-1) says the name should be \"unique and meaningful\").\n\n",
+      "createdAt": "2026-11-29T19:30:06Z",
+      "updatedAt": "2026-11-29T19:38:59Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 69,
+      "id": "I_kwDOLJPxrM8AAAABjlhnRQ",
+      "title": "Security Considerations: Safe name display and amplification",
+      "url": "https://github.com/fenner/icmp-node-id/issues/69",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "Security Considerations, received name content:\n\nThe text covers disclosure and spoofing but not what a receiver does with an attacker-controlled UTF-8 string. Traceroute-style tools print it straight to a terminal. Embedded control characters or escape sequences, NULs in the middle of the name, invalid UTF-8, or bidi/format characters are all possible. RFC 5837 has the same exposure, but this draft adds a free-form name, so I'd ask for a short paragraph: receivers MUST validate UTF-8, strip trailing NUL padding, and SHOULD escape or reject control characters before display. Mohit's SECDIR comment about the amplification effect of up to 64 additional octets on every Time Exceeded also seems reasonable to acknowledge in a sentence; it wasn't addressed in -06.\n\n",
+      "createdAt": "2026-11-29T19:30:08Z",
+      "updatedAt": "2026-11-29T19:39:01Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 70,
+      "id": "I_kwDOLJPxrM8AAAABjlhocA",
+      "title": "Operational Considerations: Configuration and visibility",
+      "url": "https://github.com/fenner/icmp-node-id/issues/70",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "Operational Considerations:\n\nThis introduces a new ICMP extension with a configuration knob (enable/disable, per-destination ACLs, choice of name) and a name that is exposed in traceroute output. There's no Operational Considerations section. In line with draft-ietf-opsawg-rfc5706bis, which is not yet enforceable, I'd gently suggest the authors consider a short one covering how the name and address are chosen, the default state, and how operators can see what's being sent. No YANG module is defined, and none seems necessary, but a sentence saying a configuration model is out of scope would be a good thing to have.\n\n",
+      "createdAt": "2026-11-29T19:30:10Z",
+      "updatedAt": "2026-11-29T19:39:03Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 71,
+      "id": "I_kwDOLJPxrM8AAAABjlhpkA",
+      "title": "Introduction: Clarify how address scope is configured",
+      "url": "https://github.com/fenner/icmp-node-id/issues/71",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "Introduction, informal language:\n\n~~~ text\n139 > For example, [I-D.ietf-intarea-v4-via-v6] describes a\n~~~\n...\n\n~~~ text\n154 > explicitly permitted to use an IP address that may have only local meaning\n~~~\nThe motivation depends on two work-in-progress drafts. That's fine for informative references, but [Section 3.2](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3.2) says the Address is \"sufficient to identify the node within the appropriate scope - global or as otherwise configured\". Eric asked what \"domain\" meant earlier; \"as otherwise configured\" is still unspecified. Say who configures the scope and how a receiver learns it, or admit that it's out of band.\n\n",
+      "createdAt": "2026-11-29T19:30:11Z",
+      "updatedAt": "2026-11-29T19:39:05Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 72,
+      "id": "I_kwDOLJPxrM8AAAABjlhrPA",
+      "title": "Section 6: Remove extra word before IANA",
+      "url": "https://github.com/fenner/icmp-node-id/issues/72",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "nit",
+        "iesg-review"
+      ],
+      "body": "[Section 6](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-6), IANA Considerations:\n\n~~~ text\n487 >    This IANA has allocated the ICMP Extension Object Class value 5 to\n~~~\ns/This IANA has allocated/IANA has allocated/\n\n",
+      "createdAt": "2026-11-29T19:30:14Z",
+      "updatedAt": "2026-11-29T19:39:07Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 73,
+      "id": "I_kwDOLJPxrM8AAAABjlhsbQ",
+      "title": "Section 3.1: Consistent IPAddr field name",
+      "url": "https://github.com/fenner/icmp-node-id/issues/73",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "nit",
+        "iesg-review"
+      ],
+      "body": "[Section 3.1](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3.1), bit numbering and field name:\n\n~~~ text\n262 >    *  IP Addr (bit 5) : When set, an IP Address Sub-Object is present.\n~~~\ns/IP Addr (bit 5) :/IPAddr (bit 5):/  (Figure 1 uses \"IPAddr\")\n\n",
+      "createdAt": "2026-11-29T19:30:15Z",
+      "updatedAt": "2026-11-29T19:39:09Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 74,
+      "id": "I_kwDOLJPxrM8AAAABjlhtlg",
+      "title": "Section 3.3: Clarify name and sub-object length limits",
+      "url": "https://github.com/fenner/icmp-node-id/issues/74",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "nit",
+        "iesg-review"
+      ],
+      "body": "[Section 3.3](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3.3), Figure 3 caption and fixed-length text:\n\n~~~ text\n382 >    The Name Sub-Object MUST have a length that is a multiple of 4 octets\n383 >    and MUST NOT exceed 64 octets.  If the length field exceeds 64\n~~~\nThe Length field counts its own octet, so the name proper is at most 63 octets; the sentence at line 238 says \"up to 63 octets,\" and line 383 says 64. Both are right, but a one-line clarification would save a reader the arithmetic.\n\n",
+      "createdAt": "2026-11-29T19:30:17Z",
+      "updatedAt": "2026-11-29T19:39:11Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 75,
+      "id": "I_kwDOLJPxrM8AAAABjlhu4g",
+      "title": "Section 3.1.1: Consolidate bit assignment instructions",
+      "url": "https://github.com/fenner/icmp-node-id/issues/75",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "nit",
+        "iesg-review"
+      ],
+      "body": "[Section 3.1.1](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3.1.1):\n\n~~~ text\n303 >    Bit values MUST be assigned from left to right in the diagram above,\n~~~\nEric's AD review suggested this belongs in IANA Considerations; it's now in both places. Consider keeping the normative text in one place.\n\n",
+      "createdAt": "2026-11-29T19:30:19Z",
+      "updatedAt": "2026-11-29T19:39:13Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 76,
+      "id": "I_kwDOLJPxrM8AAAABjlhwGg",
+      "title": "Section 3: Consistent unassigned bit terminology",
+      "url": "https://github.com/fenner/icmp-node-id/issues/76",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "nit",
+        "iesg-review"
+      ],
+      "body": "[Section 3](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3), \"Unassigned\" bit 7 wording:\n\n~~~ text\n270 >    *  Un2 (bit 7): This bit is reserved for future use and MUST be set\n~~~\nBits 0-4 are \"Unassigned,\" and bit 7 is \"Un2/reserved\". Table 2 calls both \"Unassigned\". Use the same term throughout.\n\n",
+      "createdAt": "2026-11-29T19:30:21Z",
+      "updatedAt": "2026-11-29T19:39:15Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 77,
+      "id": "I_kwDOLJPxrM8AAAABjlhxcQ",
+      "title": "Abstract and Section 1: Space in RFC 5837",
+      "url": "https://github.com/fenner/icmp-node-id/issues/77",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "nit",
+        "iesg-review"
+      ],
+      "body": "Abstract and [Section 1](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-1):\n\n~~~ text\n16 > RFC5837 describes a mechanism for Extending ICMP for Interface and\n~~~\ns/RFC5837/RFC 5837/  (the style guide wants a space; same for \"RFC5837\" elsewhere in the Abstract)\n\n",
+      "createdAt": "2026-11-29T19:30:23Z",
+      "updatedAt": "2026-11-29T19:39:17Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 78,
+      "id": "I_kwDOLJPxrM8AAAABjlhyxQ",
+      "title": "Appendix A.9: Capitalize MUST NOT",
+      "url": "https://github.com/fenner/icmp-node-id/issues/78",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "nit",
+        "iesg-review"
+      ],
+      "body": "Appendix A.9 / [Section 3.2](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3.2):\n\n~~~ text\n717 >       this document.\n~~~\n\"MUST not be processed\" in the change log should be lowercase-consistent with BCP 14 text (\"MUST NOT\"); the section is removed before publication but worth fixing.\n\n",
+      "createdAt": "2026-11-29T19:30:25Z",
+      "updatedAt": "2026-11-29T19:39:19Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 79,
+      "id": "I_kwDOLJPxrM8AAAABjlh1KA",
+      "title": "Section 3.2: Define how AFI updates apply",
+      "url": "https://github.com/fenner/icmp-node-id/issues/79",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "_Comment by @MikeBishop_\n\nI support Ketan's DISCUSS, with a different thought on the outcome.\n\nI don't understand how \"Updates ... are considered to be updates to this section as well.\" works in practice. RFC5837 doesn't define a registry for AFI values, so a new AFI value requires an Updates: 5837 tag. I think what you're trying to say is that you're taking the AFI values from 5837, so if 5837 gets updated, the new values are also valid here. If so, there's a much simpler path -- just point to 5837 for the definition of this field. Alternatively, define a registry and update 5837 to use it retroactively.\n\nRight now, you're straddling multiple approaches, and I think that's the actual problem.\n\n",
+      "createdAt": "2026-11-29T19:30:29Z",
+      "updatedAt": "2026-11-29T19:36:06Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 80,
+      "id": "I_kwDOLJPxrM8AAAABjlh2WQ",
+      "title": "Section 3, paragraph 9",
+      "url": "https://github.com/fenner/icmp-node-id/issues/80",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "_Comment by @MikeBishop_\n\n~~~ \n     added to any of the above listed messages and MUST be added whenever\n     the responding IP address may not be sufficient to identify the node,\n     unless local policy or security considerations supersede this\n     requirement.  (It is permissible to unconditionally include this\n     extension in all of the above messages.)  See [Section 5](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-07.html#section-5) for suggested\n     configuration regarding including these messages.\n~~~\nHow does the MUST/permissible language here square with the SHOULD-default-disabled in [Section 5](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-07.html#section-5)?\n\n",
+      "createdAt": "2026-11-29T19:30:31Z",
+      "updatedAt": "2026-11-29T19:36:08Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 81,
+      "id": "I_kwDOLJPxrM8AAAABjlh3cw",
+      "title": "Section 3.1, paragraph 11",
+      "url": "https://github.com/fenner/icmp-node-id/issues/81",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "_Comment by @MikeBishop_\n\n~~~ \n     both 0; this MUST NOT generate a warning or error.  A packet with\n     such a Node Identification Object MUST be treated as though it\n     contains no Node Identification Object.\n~~~\nIn the event where additional bits are assigned, this prevents the use of those bits alone. Is that intentional? If not, I'd change this to say that \"a Node Identification Object with no understood bits set\" MUST be treated as not present. Also, this text doesn't consider the possibility that multiple NIOs are present in a single packet; read strictly, this says that any NIO without either bit causes all NIOs in the packet to be ignored.\n\n",
+      "createdAt": "2026-11-29T19:30:33Z",
+      "updatedAt": "2026-11-29T20:05:47Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "fenner",
+          "authorAssociation": "OWNER",
+          "body": "Codex analysis: See also #33, #52, and #93, which question the same rule for objects with bits 5 and 6 clear, particularly its prohibition on diagnostics. A replacement should address both concerns: preserve local logging and avoid ignoring future-only objects that a receiver understands. The ignore rule should also apply to the individual object rather than all such objects in the packet.\n",
+          "createdAt": "2026-11-29T20:05:47Z",
+          "updatedAt": "2026-11-29T20:05:47Z"
+        }
+      ]
+    },
+    {
+      "number": 82,
+      "id": "I_kwDOLJPxrM8AAAABjlh4mg",
+      "title": "Section 3.1.1, paragraph 1",
+      "url": "https://github.com/fenner/icmp-node-id/issues/82",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "_Comment by @MikeBishop_\n\n~~~ \n     i.e., starting at zero.  The sub-objects associated with each new bit\n     MUST be placed in the packet after the sub-objects defined in this\n~~~\nThere are Unassigned bits both before and after the bits for the sub-objects in this document; wouldn't this MUST preclude the logical ordering if Un2 is ever assigned?\n\n",
+      "createdAt": "2026-11-29T19:30:34Z",
+      "updatedAt": "2026-11-29T19:36:12Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 83,
+      "id": "I_kwDOLJPxrM8AAAABjlh6Gw",
+      "title": "Section 3.1.1, paragraph 1",
+      "url": "https://github.com/fenner/icmp-node-id/issues/83",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "_Comment by @MikeBishop_\n\n\"followed by\" is ambiguous, since the bits are in the opposite order from the fields. I suspect what you mean is something like \"if a sub-object that the receiver cannot parse is present, all subsequent sub-objects MUST be ignored, even if the receiver could parse them in isolation.\"\n\n",
+      "createdAt": "2026-11-29T19:30:37Z",
+      "updatedAt": "2026-11-29T19:36:14Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 84,
+      "id": "I_kwDOLJPxrM8AAAABjlh7Sw",
+      "title": "Section 3.2, paragraph 9",
+      "url": "https://github.com/fenner/icmp-node-id/issues/84",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "_Comment by @MikeBishop_\n\nYou point to RFC5837 as equivalent semantics, but that RFC explicitly requires the AFI and the ICMP version carrying it to match. This doesn't carry a similar requirement (and shouldn't, for CLAT among others), but you should explicitly say so to avoid a mistaken inference.\n\n",
+      "createdAt": "2026-11-29T19:30:39Z",
+      "updatedAt": "2026-11-29T19:36:16Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 85,
+      "id": "I_kwDOLJPxrM8AAAABjlh8qg",
+      "title": "Section 4, paragraph 1",
+      "url": "https://github.com/fenner/icmp-node-id/issues/85",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "_Comment by @MikeBishop_\n\nPoint to RFC4884 for the minimum size requirement, 128 octets.\n\n",
+      "createdAt": "2026-11-29T19:30:41Z",
+      "updatedAt": "2026-11-29T19:36:19Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 86,
+      "id": "I_kwDOLJPxrM8AAAABjlh91A",
+      "title": "Section 5, paragraph 1",
+      "url": "https://github.com/fenner/icmp-node-id/issues/86",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "_Comment by @MikeBishop_\n\n~~~ \n     Node Identification Extension Object with the IP Address Sub-Object,\n     as described in [I-D.ietf-v6ops-icmpext-xlat-v6only-source].  An\n~~~\nThis reference is Informative; can this SHOULD be properly implemented without the referenced document?\n\n",
+      "createdAt": "2026-11-29T19:30:42Z",
+      "updatedAt": "2026-11-29T19:36:20Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 87,
+      "id": "I_kwDOLJPxrM8AAAABjlh_Ag",
+      "title": "Section 6, paragraph 8",
+      "url": "https://github.com/fenner/icmp-node-id/issues/87",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "_Comment by @MikeBishop_\n\nBecause bit location implies ordering, and ordering impacts the behavior of a combination of known and unknown values, a fixed assignment order might not be wise. (I note this draft has chosen to place itself in the middle values rather than the first values, presumably for this reason.) Consider making this guidance \"unless otherwise requested\" or similar.\n\n",
+      "createdAt": "2026-11-29T19:30:44Z",
+      "updatedAt": "2026-11-29T19:36:22Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 88,
+      "id": "I_kwDOLJPxrM8AAAABjliAhw",
+      "title": "Typos",
+      "url": "https://github.com/fenner/icmp-node-id/issues/88",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "nit",
+        "iesg-review"
+      ],
+      "body": "_Comment by @MikeBishop_\n\n### [Section 3.2](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-07.html#section-3.2), paragraph 8\n\n~~~ \n-       allows skipping over the partly-handled message.\n-                                               ^ ^^^^^\n+       allows skipping over the partly-handled sub-object.\n+                                               ^^^^^^^ ^^\n~~~\n### [Section 6](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-07.html#section-6), paragraph 1\n\n~~~ \n-    This IANA has allocated the ICMP Extension Object Class value 5 to\n-   -----\n~~~\n",
+      "createdAt": "2026-11-29T19:30:46Z",
+      "updatedAt": "2026-11-29T20:05:51Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "fenner",
+          "authorAssociation": "OWNER",
+          "body": "Codex analysis: The IANA typo is also reported in #72 and included in #59; one correction addresses that overlap, though #59 has additional requests.\n\nThe \u201cpartly-handled message\u201d correction overlaps #64, but the proposed replacements differ: \u201csub-object\u201d here versus \u201cobject\u201d there. The replacement should describe the actual unit whose processing stops and whose length permits subsequent data to be located.\n",
+          "createdAt": "2026-11-29T20:05:51Z",
+          "updatedAt": "2026-11-29T20:05:51Z"
+        }
+      ]
+    },
+    {
+      "number": 89,
+      "id": "I_kwDOLJPxrM8AAAABjliByg",
+      "title": "Section 4, paragraph 1",
+      "url": "https://github.com/fenner/icmp-node-id/issues/89",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "nit",
+        "iesg-review"
+      ],
+      "body": "_Comment by @MikeBishop_\n\nSince we're in a different section, consider s/listed above/in [Section 3](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-07.html#section-3)/\n\n",
+      "createdAt": "2026-11-29T19:30:48Z",
+      "updatedAt": "2026-11-29T19:36:26Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 90,
+      "id": "I_kwDOLJPxrM8AAAABjliC6A",
+      "title": "Grammar/style",
+      "url": "https://github.com/fenner/icmp-node-id/issues/90",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "nit",
+        "iesg-review"
+      ],
+      "body": "_Comment by @MikeBishop_\n\n### \"Abstract\", paragraph 5\n\n~~~ \nace on the Internet Area Working Group Working Group mailing list (mailto:int\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n~~~\nThis phrase is duplicated. You should probably use \"Working Group\" only once.\n\n",
+      "createdAt": "2026-11-29T19:30:50Z",
+      "updatedAt": "2026-11-29T19:36:28Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 91,
+      "id": "I_kwDOLJPxrM8AAAABjliEiQ",
+      "title": "Definitive list of applicable messages",
+      "url": "https://github.com/fenner/icmp-node-id/issues/91",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "discuss",
+        "iesg-review"
+      ],
+      "body": "CURRNET: For reasons described in [RFC4884], this extension cannot be added to any of the currently defined ICMPv4 or ICMPv6 messages other than those listed above.\n\n\u201ccurrently\u201d wording is ambiguous when new messages are defined in the future. \u201ccurrently\u201d won\u2019t age well.\n\nConsider saying that applicability to future messages should be covered by the specification defining those.\n\n",
+      "createdAt": "2026-11-29T19:30:52Z",
+      "updatedAt": "2026-11-29T20:05:50Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "fenner",
+          "authorAssociation": "OWNER",
+          "body": "Codex analysis: See also #47 and #48, which discuss the same applicability paragraph. A single revision could address these reports by stating the messages authorized by this specification and explaining how future specifications may authorize additional messages.\n",
+          "createdAt": "2026-11-29T20:05:50Z",
+          "updatedAt": "2026-11-29T20:05:50Z"
+        }
+      ]
+    },
+    {
+      "number": 92,
+      "id": "I_kwDOLJPxrM8AAAABjliFpQ",
+      "title": "MUST be added",
+      "url": "https://github.com/fenner/icmp-node-id/issues/92",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "discuss",
+        "iesg-review"
+      ],
+      "body": "CURRENT: The extension defined herein, Node Identification Object, MAY be added to any of the above listed messages and MUST be added whenever the responding IP address may not be sufficient to identify the node, unless local policy or security considerations supersede this requirement.\n\n### How a node will determine the condition for that MUST? Some networks may have overlapping addressing plans.\n\n### This MUST conflicts with disabled by default in the security considerations:\n\nCURRENT: The addition of this information to the ICMP responses listed in [Section 3](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-06.html#section-3) is configurable, and SHOULD be disabled by default, with the exception of IP/ICMP translators [RFC7915].\n\n",
+      "createdAt": "2026-11-29T19:30:54Z",
+      "updatedAt": "2026-11-29T19:36:32Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 93,
+      "id": "I_kwDOLJPxrM8AAAABjliG8w",
+      "title": "Unconditional MUST NOT",
+      "url": "https://github.com/fenner/icmp-node-id/issues/93",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "discuss",
+        "iesg-review"
+      ],
+      "body": "CURRENT: It is valid (though pointless until additional bits are assigned by IANA) to receive a Node Identification Object where bits 5 and 6 are both 0; this MUST NOT generate a warning or error.\n\nI think you meant \u201cMUST NOT generate\u2026only because these two bits are set to 0\u201d.\n\nThe current wording is problematic as it prevents having warning/local logs when abnormal messages are received with these bits set to 0. Operators should have visibility of such events.\n\n",
+      "createdAt": "2026-11-29T19:30:56Z",
+      "updatedAt": "2026-11-29T19:36:34Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 94,
+      "id": "I_kwDOLJPxrM8AAAABjliILg",
+      "title": "Scope",
+      "url": "https://github.com/fenner/icmp-node-id/issues/94",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "discuss",
+        "iesg-review"
+      ],
+      "body": "CURRENT:\n\n* Address: This variable-length field represents an address of appropriate scope (global, if none other defined) that can be used to identify the node.I\u2019m not sure how to interpret \u201c(global, if none other defined)\u201d. This seems to prefer non-global scopes. Is that really what is intended here?\n\n",
+      "createdAt": "2026-11-29T19:30:58Z",
+      "updatedAt": "2026-11-29T19:36:36Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 95,
+      "id": "I_kwDOLJPxrM8AAAABjliJXg",
+      "title": "I-D.ietf-v6ops-icmpext-xlat-v6only-source is normative?",
+      "url": "https://github.com/fenner/icmp-node-id/issues/95",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "discuss",
+        "iesg-review"
+      ],
+      "body": "CURRENT: Those translators SHOULD add the Node Identification Extension Object with the IP Address Sub-Object, as described in [I-D.ietf-v6ops-icmpext-xlat-v6only-source].\n\nPlease check.\n\n",
+      "createdAt": "2026-11-29T19:31:00Z",
+      "updatedAt": "2026-11-29T19:36:38Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 96,
+      "id": "I_kwDOLJPxrM8AAAABjliKyQ",
+      "title": "BCP 189: An Acceptable Use Policy for New ICMP Types and Codes",
+      "url": "https://github.com/fenner/icmp-node-id/issues/96",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "Consider adding a note early in the document to say to what extent this document adheres to BCP 189.\n\n",
+      "createdAt": "2026-11-29T19:31:02Z",
+      "updatedAt": "2026-11-29T19:36:40Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 97,
+      "id": "I_kwDOLJPxrM8AAAABjliL7Q",
+      "title": "Recommendation lost in the introduction",
+      "url": "https://github.com/fenner/icmp-node-id/issues/97",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "CURRENT: To this end, it is RECOMMENDED to use a combination of IP Address and Name sub-objects (including combinations where one of the sub-objects is not used) that is unique and meaningful in the actual context and scope.\n\nI would move this recommendation to the main body (typically, in an Operational Considerations Section) rather than having this in the introduction.\n\n",
+      "createdAt": "2026-11-29T19:31:04Z",
+      "updatedAt": "2026-11-29T19:36:42Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 98,
+      "id": "I_kwDOLJPxrM8AAAABjliNXg",
+      "title": "should \u201csent\u201d be \u201cpositioned\u201d?",
+      "url": "https://github.com/fenner/icmp-node-id/issues/98",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "CURRENT: If bit 5 (IP Address) is set, an IP Address Sub-Object MUST be sent first.\n\n",
+      "createdAt": "2026-11-29T19:31:05Z",
+      "updatedAt": "2026-11-29T19:36:44Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 99,
+      "id": "I_kwDOLJPxrM8AAAABjliObQ",
+      "title": "Applicability",
+      "url": "https://github.com/fenner/icmp-node-id/issues/99",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "CURRENT: If adding this object results in the ICMP message exceeding the underlying MTU, the translator SHOULD calculate the number of bytes that need to be removed from the \"original datagram\" field to allow this object to fit, and reduce the length field in the ICMP header by that value, moving any existing ICMP Extension Structure back in the packet appropriately.\n\nIsn\u2019t this applicable for any intermediate node that injects these sub-objects, not only translators?\n\n",
+      "createdAt": "2026-11-29T19:31:07Z",
+      "updatedAt": "2026-11-29T19:36:46Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 100,
+      "id": "I_kwDOLJPxrM8AAAABjliPow",
+      "title": "Configuration",
+      "url": "https://github.com/fenner/icmp-node-id/issues/100",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "The document mentions configuration actions here and there. Some of the actions are hinted such as in:\n\nCURRENT: If the Node Identification Object identifies the node by address, the Object Payload contains an address sufficient to identify the node within the appropriate scope - global or as otherwise configured - as depicted in Figure 2.\n\nI suggest to group these under an Operational Considerations and explicit which configuration actions are needed.\n\nCheers, Med\n\n",
+      "createdAt": "2026-11-29T19:31:09Z",
+      "updatedAt": "2026-11-29T19:36:48Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 101,
+      "id": "I_kwDOLJPxrM8AAAABjliRCw",
+      "title": "(nit) Simplify flow",
+      "url": "https://github.com/fenner/icmp-node-id/issues/101",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "nit",
+        "iesg-review"
+      ],
+      "body": "OLD: (It is permissible to unconditionally include this extension in all of the above messages.)\n\nNEW: Note that it is permissible to unconditionally include this extension in all of the above messages.\n\n",
+      "createdAt": "2026-11-29T19:31:11Z",
+      "updatedAt": "2026-11-29T19:36:49Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 102,
+      "id": "I_kwDOLJPxrM8AAAABjliTGw",
+      "title": "Section 1, Section 5",
+      "url": "https://github.com/fenner/icmp-node-id/issues/102",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "-- [Section 1](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-07.html#section-1) says: To this end, it is RECOMMENDED to use a combination of IP Address and Name sub-objects (including combinations where one of the sub-objects is not used) that is unique and meaningful in the actual context and scope.\n\n-- [Section 5](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-07.html#section-5) The addition of this information to the ICMP responses listed in [Section 3](https://www.ietf.org/archive/id/draft-ietf-intarea-extended-icmp-nodeid-07.html#section-3) is configurable, and SHOULD be disabled by default\n\nIt is confusing for the document\u2019s guidance to RECOMMEND a particular behavior but also concurrently recommend (SHOULD) disabling it by default.\n\n",
+      "createdAt": "2026-11-29T19:31:14Z",
+      "updatedAt": "2026-11-29T19:36:51Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 103,
+      "id": "I_kwDOLJPxrM8AAAABjliUWQ",
+      "title": "Section 3",
+      "url": "https://github.com/fenner/icmp-node-id/issues/103",
+      "state": "OPEN",
+      "author": "fenner",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [
+        "review",
+        "comment",
+        "iesg-review"
+      ],
+      "body": "The extension defined herein, Node Identification Object, MAY be added to any of the above listed messages and MUST be added whenever the responding IP address may not be sufficient to identify the node, unless local policy or security considerations supersede this requirement.\n\nHow will the responding IP assess sufficiency?\n\n",
+      "createdAt": "2026-11-29T19:31:16Z",
+      "updatedAt": "2026-11-29T19:36:53Z",
+      "closedAt": null,
+      "comments": []
     }
   ],
   "pulls": [
@@ -1089,6 +2642,32 @@
       "headRefName": "ietf121",
       "headRefOid": "da2354b2147b753ae756e467409927925bc8ff81",
       "closedAt": "2025-03-01T00:58:44Z",
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 104,
+      "id": "PR_kwDOLJPxrM8AAAABSxNP9g",
+      "title": "docs: fix two typos in the extended ICMP node ID draft",
+      "url": "https://github.com/fenner/icmp-node-id/pull/104",
+      "state": "OPEN",
+      "author": "alimamoun622-collab",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "Closes #88.\n\nTwo typo fixes in `draft-ietf-intarea-extended-icmp-nodeid.md`:\n- Section 3.2: \"partly-handled message\" -> \"partly-handled sub-object\".\n- Section 6: \"This IANA has allocated\" -> \"The IANA has allocated\".\n\nEditorial only; no normative or technical change.",
+      "createdAt": "2026-11-29T19:57:32Z",
+      "updatedAt": "2026-11-29T19:57:33Z",
+      "baseRepository": "fenner/icmp-node-id",
+      "baseRefName": "main",
+      "baseRefOid": "26d836c6ce0e78ecfa2f7654b2b9df2efa983b25",
+      "headRepository": "alimamoun622-collab/icmp-node-id",
+      "headRefName": "docs/fallback-issue-88",
+      "headRefOid": "a84916fa9146ff76f3729187eff96975c4aca1a2",
+      "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
